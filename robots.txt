@@ -1,0 +1,6 @@
+# Wah's Kitchen: all search engines and AI crawlers are welcome.
+# Everything else is crawlable too; there is nothing private on this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://wahs.onlinemenu.win/sitemap.xml
