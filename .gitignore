@@ -1,0 +1,18 @@
+# macOS / Windows junk
+.DS_Store
+**/.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editor and backup files
+*~
+*.bak
+*.swp
+
+# Local-only tooling and private files (never publish)
+_build*/
+_deleteme/
+_donotupload*/
+*.before-seo-backup.html
+Wahs Kitchen Website Review.pdf
