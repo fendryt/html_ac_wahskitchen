@@ -1,0 +1,9 @@
+# Files that stay in the repo but are not published by Cloudflare (Workers static assets).
+.git
+.gitignore
+.assetsignore
+README.md
+LICENSE
+CNAME
+_build*
+_deleteme
