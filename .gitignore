@@ -16,3 +16,6 @@ _deleteme/
 _donotupload*/
 *.before-seo-backup.html
 Wahs Kitchen Website Review.pdf
+
+# Local version snapshots (v1.0, v1.1 ...). Never publish old copies of the site.
+/v[0-9]*/
