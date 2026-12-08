@@ -1066,6 +1066,14 @@
       "@type": "Answer",
       "text": "Delivery isn't listed on our menu. Call (559) 224-6396 to ask."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Are you open on holidays?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Holiday hours can differ from our regular hours. Please call (559) 224-6396 to confirm before you come. On U.S. holidays this page shows a call-ahead notice."
+     }
     }
    ]
   }
@@ -1122,6 +1130,12 @@ button{font:inherit;cursor:pointer}
 .status i{width:9px;height:9px;border-radius:50%;background:currentColor}
 .status.open{background:var(--green-bg);color:var(--green)}
 .status.closed{background:#FDE9E9;color:var(--red-ink)}
+.holbar{background:#FFF3CD;color:#5E3B00;border-bottom:1px solid #E8CB75;font-weight:700;font-size:.95rem}
+.holbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:9px 16px;text-align:center}
+.holbar .wrap:before{content:"\26A0";font-size:1.05em}
+.holbar a{font-weight:800;color:inherit;white-space:nowrap}
+.holbar.soon{background:#FFF9E8}
+.holbar.closed{background:#FDE9E9;color:#7C1410;border-bottom-color:#E7B4B1}
 .top .btn{min-height:44px;padding:9px 14px}
 @media (min-width:900px){.nav{display:flex}}
 @media (max-width:560px){.top .call-txt{display:none}.status .long{display:none}.brand b{font-size:1.2rem}}
@@ -1326,6 +1340,7 @@ footer p{margin:4px 0}
     </a>
   </div>
 </header>
+<div class="holbar" id="holBar" role="status" hidden><div class="wrap"><span id="holTxt"></span><a href="tel:+15592246396">Call (559) 224-6396</a></div></div>
 
 <main id="top">
 
@@ -1603,7 +1618,7 @@ footer p{margin:4px 0}
 
 <section id="faq" class="faq"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Good to know</span><h2>Questions &amp; answers</h2></div></div>
-  <div class="faq-list"><details><summary>What are Wah's Kitchen's hours?</summary><p>We're open Monday to Saturday, 11 AM to 9 PM, and closed on Sunday. The lunch special runs Monday to Saturday from 11 AM to 3 PM.</p></details><details><summary>Where is Wah's Kitchen?</summary><p>777B E. Barstow Ave (at First Ave.), Fresno, CA 93710, across from Hoover High.</p></details><details><summary>What is the lunch special?</summary><p>A half portion of your choice of entrée for $10.50, Monday to Saturday, 11 AM to 3 PM. It comes with your choice of pan-fried noodles, pork fried rice, plain steamed rice or chow mein (the chow mein entrées come with chow mein). Choices include Broccoli Beef or Chicken, Moo Goo Gai Pan, Kung Pao Chicken or Beef, Orange Chicken, and Sweet &amp; Sour Chicken or Pork.</p></details><details><summary>Can I order ahead for pickup?</summary><p>Yes. Call (559) 224-6396 and your food is cooked to order and ready at the counter. This website doesn't take online orders.</p></details><details><summary>Can I eat inside?</summary><p>We're mostly takeout, with seats inside. You order at the counter; there's no table service.</p></details><details><summary>What are the family dinners?</summary><p>Mandarin Dinner is $13.49 per person and Wah's Dinner is $16.49 per person. Both are family style for 2 or more people, with a bonus for orders of 4 or more. Ask us for details when you call.</p></details><details><summary>Which dishes are spicy?</summary><p>The dishes marked with a chili on our menu are Kung Pao Chicken, Orange Chicken, Hot-N-Spicy Chicken, Sesame Chicken, Mongolian Chicken, Kung Pao Beef, Mongolian Beef, Ginger Beef and Kung Pao Shrimp.</p></details><details><summary>Do you deliver?</summary><p>Delivery isn't listed on our menu. Call (559) 224-6396 to ask.</p></details></div>
+  <div class="faq-list"><details><summary>What are Wah's Kitchen's hours?</summary><p>We're open Monday to Saturday, 11 AM to 9 PM, and closed on Sunday. The lunch special runs Monday to Saturday from 11 AM to 3 PM.</p></details><details><summary>Where is Wah's Kitchen?</summary><p>777B E. Barstow Ave (at First Ave.), Fresno, CA 93710, across from Hoover High.</p></details><details><summary>What is the lunch special?</summary><p>A half portion of your choice of entrée for $10.50, Monday to Saturday, 11 AM to 3 PM. It comes with your choice of pan-fried noodles, pork fried rice, plain steamed rice or chow mein (the chow mein entrées come with chow mein). Choices include Broccoli Beef or Chicken, Moo Goo Gai Pan, Kung Pao Chicken or Beef, Orange Chicken, and Sweet &amp; Sour Chicken or Pork.</p></details><details><summary>Can I order ahead for pickup?</summary><p>Yes. Call (559) 224-6396 and your food is cooked to order and ready at the counter. This website doesn't take online orders.</p></details><details><summary>Can I eat inside?</summary><p>We're mostly takeout, with seats inside. You order at the counter; there's no table service.</p></details><details><summary>What are the family dinners?</summary><p>Mandarin Dinner is $13.49 per person and Wah's Dinner is $16.49 per person. Both are family style for 2 or more people, with a bonus for orders of 4 or more. Ask us for details when you call.</p></details><details><summary>Which dishes are spicy?</summary><p>The dishes marked with a chili on our menu are Kung Pao Chicken, Orange Chicken, Hot-N-Spicy Chicken, Sesame Chicken, Mongolian Chicken, Kung Pao Beef, Mongolian Beef, Ginger Beef and Kung Pao Shrimp.</p></details><details><summary>Do you deliver?</summary><p>Delivery isn't listed on our menu. Call (559) 224-6396 to ask.</p></details><details><summary>Are you open on holidays?</summary><p>Holiday hours can differ from our regular hours. Please call (559) 224-6396 to confirm before you come. On U.S. holidays this page shows a call-ahead notice.</p></details></div>
 </div></section>
 
 <!-- VISIT -->
@@ -1680,8 +1695,144 @@ footer p{margin:4px 0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* Online Menu holidays v1.
+   ONE shared module for the hub and every restaurant page.
+   Source of truth: _donotupload_onlinemenu-hub/shared/holidays.js
+   (build.py inlines it into restaurant pages; sync_holidays.py inlines it into the hub).
+   Works offline, sends nothing anywhere. Dates are worked out by rule, in the restaurant's own time zone.
+
+   Per-restaurant rules (all optional):
+     { "closed": ["thanksgiving","christmas"],              // closed all day
+       "hours":  {"christmas-eve":{"open":"11:00","close":"15:00"}},  // special hours
+       "extra":  ["lunar-new-year"],                        // switch on optional holidays
+       "skip":   ["mothers-day"] }                          // never warn about these
+   Holiday ids: new-years-day mlk-day presidents-day memorial-day juneteenth independence-day labor-day
+     indigenous-peoples-day veterans-day thanksgiving thanksgiving-friday christmas-eve christmas
+     new-years-eve easter mothers-day   (optional: lunar-new-year, table covers 2025-2040)  */
+var OMHolidays = (function () {
+  var LNY = {2025:[1,29],2026:[2,17],2027:[2,6],2028:[1,26],2029:[2,13],2030:[2,3],2031:[1,23],2032:[2,11],2033:[1,31],2034:[2,19],2035:[2,8],2036:[1,28],2037:[2,15],2038:[2,4],2039:[1,24],2040:[2,12]};
+  var DAYN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function dow(y, m, d) { return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+  function addDays(y, m, d, n) { var t = new Date(Date.UTC(y, m - 1, d + n)); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]; }
+  function nthDow(y, m, w, n) { // n >= 1: nth weekday of the month; n = -1: last one
+    if (n > 0) return 1 + ((w - dow(y, m, 1) + 7) % 7) + 7 * (n - 1);
+    var last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return last - ((dow(y, m, last) - w + 7) % 7);
+  }
+  function easter(y) { // anonymous Gregorian algorithm
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+        g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+    return [mo, da];
+  }
+
+  // id, name, federal?, fixed-date? (only fixed-date federal holidays get a weekend "observed" day), date(y) -> [month, day]
+  var DEFS = [
+    ['new-years-day', "New Year's Day", 1, 1, function () { return [1, 1]; }],
+    ['mlk-day', 'Martin Luther King Jr. Day', 1, 0, function (y) { return [1, nthDow(y, 1, 1, 3)]; }],
+    ['presidents-day', "Presidents' Day", 1, 0, function (y) { return [2, nthDow(y, 2, 1, 3)]; }],
+    ['memorial-day', 'Memorial Day', 1, 0, function (y) { return [5, nthDow(y, 5, 1, -1)]; }],
+    ['juneteenth', 'Juneteenth', 1, 1, function () { return [6, 19]; }],
+    ['independence-day', 'Independence Day', 1, 1, function () { return [7, 4]; }],
+    ['labor-day', 'Labor Day', 1, 0, function (y) { return [9, nthDow(y, 9, 1, 1)]; }],
+    ['indigenous-peoples-day', "Columbus Day / Indigenous Peoples' Day", 1, 0, function (y) { return [10, nthDow(y, 10, 1, 2)]; }],
+    ['veterans-day', 'Veterans Day', 1, 1, function () { return [11, 11]; }],
+    ['thanksgiving', 'Thanksgiving Day', 1, 0, function (y) { return [11, nthDow(y, 11, 4, 4)]; }],
+    ['christmas', 'Christmas Day', 1, 1, function () { return [12, 25]; }],
+    // not federal, but many restaurants change their hours
+    ['christmas-eve', 'Christmas Eve', 0, 0, function () { return [12, 24]; }],
+    ['new-years-eve', "New Year's Eve", 0, 0, function () { return [12, 31]; }],
+    ['thanksgiving-friday', 'the day after Thanksgiving', 0, 0, function (y) { return [11, nthDow(y, 11, 4, 4) + 1]; }],
+    ['easter', 'Easter Sunday', 0, 0, function (y) { return easter(y); }],
+    ['mothers-day', "Mother's Day", 0, 0, function (y) { return [5, nthDow(y, 5, 0, 2)]; }],
+    ['lunar-new-year', 'Lunar New Year', 0, 0, function (y) { return LNY[y] || null; }, 1] // 6th item: optional, off unless in rules.extra
+  ];
+
+  function has(list, id) { return !!list && list.indexOf(id) > -1; }
+
+  // every holiday entry for one calendar year: actual dates, plus weekend "observed" days for fixed federal holidays
+  function year(y, rules) {
+    var out = [];
+    DEFS.forEach(function (df) {
+      if (df[5] && !has(rules && rules.extra, df[0])) return;
+      if (has(rules && rules.skip, df[0])) return;
+      var md = df[4](y); if (!md) return;
+      out.push({ id: df[0], name: df[1], federal: !!df[2], y: y, m: md[0], d: md[1], observed: false });
+      if (df[2] && df[3]) {
+        var w = dow(y, md[0], md[1]), shift = w === 6 ? -1 : w === 0 ? 1 : 0;
+        if (shift) { var o = addDays(y, md[0], md[1], shift); out.push({ id: df[0], name: df[1], federal: true, y: o[0], m: o[1], d: o[2], observed: true }); }
+      }
+    });
+    return out;
+  }
+  function onDate(y, m, d, rules) { // entries on this exact date; actual days win over observed ones
+    var hits = [];
+    [y - 1, y, y + 1].forEach(function (yy) { year(yy, rules).forEach(function (e) { if (e.y === y && e.m === m && e.d === d) hits.push(e); }); });
+    hits.sort(function (a, b) { return (a.observed - b.observed) || (b.federal - a.federal); });
+    return hits;
+  }
+
+  function mins(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function label(t) { var m = mins(t), h = Math.floor(m / 60) % 24, mm = m % 60; return ((h % 12) || 12) + (mm ? ':' + pad(mm) : '') + ' ' + (h >= 12 ? 'PM' : 'AM'); }
+
+  // what applies on one day: {entry, observed, mode: 'closed' | 'hours' | 'warn', hours?} or null
+  function dayInfo(y, m, d, rules) {
+    var hits = onDate(y, m, d, rules); if (!hits.length) return null;
+    var e = hits[0], mode = 'warn', hrs = null;
+    if (!e.observed) {
+      if (has(rules && rules.closed, e.id)) mode = 'closed';
+      else if (rules && rules.hours && rules.hours[e.id]) { mode = 'hours'; hrs = rules.hours[e.id]; }
+    }
+    return { entry: e, observed: e.observed, mode: mode, hours: hrs };
+  }
+  // next holiday within `days` days after the given date: adds inDays and the weekday
+  function soon(y, m, d, rules, days) {
+    for (var i = 1; i <= days; i++) {
+      var t = addDays(y, m, d, i), info = dayInfo(t[0], t[1], t[2], rules);
+      if (info) { info.inDays = i; info.dow = dow(t[0], t[1], t[2]); return info; }
+    }
+    return null;
+  }
+  // today's date parts in a time zone (falls back to the visitor's own clock)
+  function todayIn(tz, now) {
+    var dt = now || new Date();
+    try {
+      var o = { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23', weekday: 'short' };
+      if (tz) o.timeZone = tz;
+      var r = {}; new Intl.DateTimeFormat('en-US', o).formatToParts(dt).forEach(function (x) { r[x.type] = x.value; });
+      var y = +r.year, m = +r.month, d = +r.day;
+      return { y: y, m: m, d: d, dow: dow(y, m, d), min: (+r.hour % 24) * 60 + (+r.minute) };
+    } catch (e) { return { y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate(), dow: dt.getDay(), min: dt.getHours() * 60 + dt.getMinutes() }; }
+  }
+
+  // plain-English lines for a card or banner. Returns null when there is nothing to say.
+  function note(today, rules, ahead) {
+    var t = dayInfo(today.y, today.m, today.d, rules);
+    if (t) {
+      var n = t.entry.name;
+      if (t.mode === 'closed') return { kind: 'closed', text: 'Closed today for ' + n + '.' };
+      if (t.mode === 'hours') return { kind: 'hours', text: 'Holiday hours today (' + n + '): ' + label(t.hours.open) + ' to ' + label(t.hours.close) + '.' };
+      if (t.observed) return { kind: 'warn', text: n + ' is observed today. Hours may differ. Call ahead to confirm.' };
+      return { kind: 'warn', text: n + ': hours may differ today. Call ahead to confirm.' };
+    }
+    var s = soon(today.y, today.m, today.d, rules, ahead == null ? 3 : ahead);
+    if (s) {
+      var when = s.inDays === 1 ? 'tomorrow' : DAYN[s.dow], nm = s.entry.name, verb = s.observed ? 'is observed ' : 'is ';
+      if (s.mode === 'closed') return { kind: 'soon', text: 'Closed ' + when + ' for ' + nm + '.' };
+      if (s.mode === 'hours') return { kind: 'soon', text: 'Holiday hours ' + when + ' (' + nm + '): ' + label(s.hours.open) + ' to ' + label(s.hours.close) + '.' };
+      var cap = nm.charAt(0).toUpperCase() + nm.slice(1);
+      return { kind: 'soon', text: cap + ' ' + verb + when + '. Call ahead to confirm holiday hours.' };
+    }
+    return null;
+  }
+
+  return { dayInfo: dayInfo, soon: soon, note: note, todayIn: todayIn, addDays: addDays, dow: dow, year: year, label: label, mins: mins };
+})();
 /* ---------------- DATA (generated by build.py) ---------------- */
-const CONFIG = {"tz": "America/Los_Angeles", "days": [1, 2, 3, 4, 5, 6], "open": 660, "close": 1260, "lunchStart": 660, "lunchEnd": 900, "lunchPrice": 10.5, "openLabel": "11 AM", "closeLabel": "9 PM", "hoursRange": "11:00 AM – 9:00 PM", "lunchText": "Mon–Sat, 11 AM to 3 PM", "lunchLabel": "Mon–Sat 11 AM–3 PM", "orderKey": "order_wahs"};
+const CONFIG = {"tz": "America/Los_Angeles", "days": [1, 2, 3, 4, 5, 6], "open": 660, "close": 1260, "lunchStart": 660, "lunchEnd": 900, "lunchPrice": 10.5, "openLabel": "11 AM", "closeLabel": "9 PM", "hoursRange": "11:00 AM – 9:00 PM", "lunchText": "Mon–Sat, 11 AM to 3 PM", "lunchLabel": "Mon–Sat 11 AM–3 PM", "orderKey": "order_wahs", "holidays": {"extra": ["lunar-new-year"]}};
 const MENU = [{"id": "appetizers", "name": "Appetizers", "items": [["Fried Won Ton", "w/ sweet & sour sauce", 8.95], ["Egg Rolls", "6 pieces", 11.95], ["Pot Stickers", "8 pieces", 12.95], ["Brandy Chicken Wings", "8 pieces", 12.5], ["Paper Wrapped Chicken", "9 pieces", 11.95], ["Bar-B-Q Pork", "", 12.15], ["Bar-B-Q Spare Ribs", "", 13.95], ["Appetizer Combo", "2 egg rolls, 2 chicken wings, 2 paper-wrapped chicken, 2 fried shrimp, 2 fish & BBQ pork", 14.49]]}, {"id": "rice", "name": "Rice", "items": [["Plain Steamed Rice", "", 2.49], ["Chicken Fried Rice", "", 11.95], ["Pork Fried Rice", "", 10.95], ["Beef Fried Rice", "", 13.25], ["Shrimp Fried Rice", "", 13.25], ["Wah's Fried Rice", "", 14.25]]}, {"id": "soup", "name": "Soup", "items": [["Egg Flower Soup", "", 9.95], ["Chinese Vegetable Soup", "", 9.95], ["Won Ton Soup", "", 11.75], ["Woh Won Ton Soup", "", 12.75]]}, {"id": "noodle-soup", "name": "Boiled Noodle Soup", "items": [["Woh Mein", "", 11.95], ["Chicken Noodle Soup", "", 11.5], ["Pork Noodle Soup", "", 11], ["Beef Noodle Soup", "", 13.99], ["Shrimp Noodle Soup", "", 12.99]]}, {"id": "chow-mein", "name": "Chow Mein with Noodles", "items": [["Plain Chow Mein", "", 10.95], ["Pan Fried Noodles", "", 9.75], ["Fresh Tomato Chow Mein", "", 12], ["Chicken Chop Suey", "", 12.95], ["Chicken Chow Mein", "", 12.45], ["Almond Chicken Chow Mein", "", 12.75], ["Chicken Lo Mein", "", 13.25], ["Pork Chop Suey", "", 13.95], ["Roast Pork Chow Mein", "", 12.19], ["Beef Chop Suey", "", 15.49], ["Beef Chow Mein", "", 15.49], ["Beef Curry Tomato Chow Mein", "", 16.49], ["Beef Lo Mein", "", 15.25], ["Shrimp Chop Suey", "", 15.49], ["Shrimp Chow Mein", "", 15.49], ["Chinese Style Chow Mein", "", 12.7], ["Wah's Chow Mein", "", 15.5], ["Special Hong Kong Chow Mein", "", 16.2], ["Shrimp Lo Mein", "", 15.5]]}, {"id": "chow-yuk", "name": "Chow Yuk", "sub": "Stir-fried with vegetables", "items": [["Broccoli Chow Yuk", "", 11.75], ["Chinese Vegetable Chow Yuk", "", 11.75], ["Almond Chow Yuk", "", 12.25], ["Tomato Chow Yuk", "", 12], ["Almond Chicken", "", 12.95], ["Broccoli Chicken", "", 13.75], ["Beef Tomato", "", 16.49], ["Broccoli Beef", "", 16.49], ["Green Pepper Beef", "", 16.49]]}, {"id": "chefs-specials", "name": "Chef's Specials", "sub": "Served with white or fried rice, or pan-fried noodles", "items": [["Kung Pao Chicken", "", 13.75, 1], ["Curry Chicken", "", 13.25], ["Orange Chicken", "", 14.45, 1], ["Lemon Chicken", "", 14.45], ["Hot-N-Spicy Chicken", "", 13.49, 1], ["Sesame Chicken", "", 13.95, 1], ["Mongolian Chicken", "", 14.45, 1], ["Teriyaki Chicken", "", 13.75], ["Moo Goo Gai Pan", "", 14.95], ["Cashew Chicken", "", 13.95], ["Garlic Chicken", "", 13.75], ["Kung Pao Beef", "", 16.49, 1], ["Mongolian Beef", "", 16.49, 1], ["Ginger Beef", "", 16.49, 1], ["House Plate", "", 14.95], ["Seafood Combo", "Scallop, shrimp, fish & vegetables", 19.75]]}, {"id": "shrimp", "name": "Shrimp", "items": [["Large Fried Shrimp", "9 pieces", 12.2], ["Shrimp w/ Lobster Sauce", "", 16.08], ["Shrimp w/ Tomato Sauce", "", 16.08], ["Kung Pao Shrimp", "", 16.08, 1], ["Broccoli Shrimp", "", 16.08]]}, {"id": "sweet-sour", "name": "Sweet & Sour", "items": [["Sweet & Sour Chicken Wings", "", 12.95], ["Sweet & Sour Chicken (boneless)", "", 11.95], ["Sweet & Sour Pork (boneless)", "", 11.95], ["Sweet & Sour Shrimp", "", 11.95], ["Extra Sweet & Sour Sauce", "", 1.5]]}, {"id": "teriyaki", "name": "Teriyaki Bowls", "items": [["Teriyaki Chicken Bowl", "", 9.99], ["Teriyaki BBQ Pork Bowl", "", 10.99], ["Teriyaki Beef Bowl", "", 11.5], ["Teriyaki Shrimp Bowl", "", 10.95]]}, {"id": "egg-foo-young", "name": "Egg Foo Young", "items": [["Roast Pork Egg Foo Young", "", 11.75]]}, {"id": "salad", "name": "Salad", "items": [["Chicken Salad", "", 12.75], ["Extra Dressing", "", 1.5]]}];
 const PLATES = [[1, "Wah's Chow Mein", 15.5, "mixed noodles", "Chicken, beef, pork & shrimp"], [2, "Sole Fish Plate", 12.95, "seafood", "With pork fried rice & chow yuk"], [3, "Broccoli Beef", 16.49, "beef", ""], [4, "Teriyaki Chicken", 13.75, "chicken", ""], [5, "Sesame Chicken", 13.95, "chicken", "Choose white/fried rice or pan-fried noodles", 1], [6, "Lemon Chicken Plate", 14.45, "chicken", ""], [7, "Lemon Chicken", 14.45, "chicken", "Choose white/fried rice or pan-fried noodles"], [8, "Orange Chicken", 14.45, "chicken", "Choose white/fried rice or pan-fried noodles", 1], [9, "Beef Chop Suey", 15.49, "beef noodles", ""], [10, "Orange Chicken with Fried Rice", 14.45, "chicken rice", "", 1], [11, "House Plate", 14.95, "mixed", "Beef, pork & shrimp"], [12, "Chicken Salad", 12.75, "chicken", ""], [13, "Special Chicken", 11.75, "chicken", "With pork fried rice & chow yuk"], [14, "Egg Roll Plate", 11.24, "pork", ""], [15, "Shrimp Chop Suey", 15.49, "seafood noodles", ""], [16, "Orange Chicken Plate", 14.45, "chicken", "", 1], [17, "Ginger Beef", 16.49, "beef", "Choose white/fried rice or pan-fried noodles", 1], [18, "Almond Chicken", 12.75, "chicken", ""], [19, "Kung Pao Shrimp Plate", 16.48, "seafood", "", 1], [20, "Shrimp Chop Suey Plate", 15.49, "seafood", ""], [21, "Kung Pao Chicken", 13.75, "chicken", "", 1], [22, "Beef Tomato Chow Mein", 16.49, "beef noodles", ""], [23, "Pork Fried Rice", 10.95, "pork rice", ""], [24, "Special Hong Kong Chow Mein", 16.2, "mixed noodles", "Chicken, beef, pork & shrimp"], [25, "Broccoli Beef Plate", 16.49, "beef", ""], [26, "Green Pepper Chicken", 13.7, "chicken", ""], [27, "Moo Goo Gai Pan", 15.95, "chicken", "Choose white/fried rice or pan-fried noodles"], [28, "Garlic Chicken", 13.75, "chicken", "Choose white/fried rice or pan-fried noodles"], [29, "Chicken Fried Rice", 11.95, "chicken rice", ""], [30, "Wah's Fried Rice", 14.25, "mixed rice", "Chicken, beef, pork & shrimp"], [31, "Roast Pork Chow Mein", 12.19, "pork noodles", ""], [32, "Special Plate", 12.75, "pork", "Pork chow mein, pork fried rice, fried shrimp or sweet & sour pork"], [33, "Chinese Style Chow Mein", 12.7, "noodles", ""]];
 const LUNCH = [["Broccoli Beef or Chicken"], ["Moo Goo Gai Pan"], ["Kung Pao Chicken or Beef", 0, 1], ["Orange Chicken", 0, 1], ["Sweet & Sour Chicken or Pork"], ["Almond Chicken"], ["Shrimp Vegetable"], ["Chicken Vegetable"], ["Green Pepper Chicken"], ["Chinese Vegetable"], ["Beef Chow Mein", 1], ["Shrimp Chow Mein", 1], ["Wah's Chow Mein", 1], ["Chinese Style Chow Mein", 1], ["Special Hong Kong Chow Mein", 1]];
@@ -1694,31 +1845,47 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const chili = '<span class="spicy">🌶 Spicy</span>';
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1800)}
 
-/* ---------------- Fresno time & open status ---------------- */
-function fresnoNow(){
-  const p = new Intl.DateTimeFormat("en-US",{timeZone:CONFIG.tz,weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
-  const g = t => p.find(x=>x.type===t).value;
-  const days = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-  return {day:days[g("weekday")], mins:(parseInt(g("hour"),10)%24)*60 + parseInt(g("minute"),10)};
+/* ---------------- Local time, open status and U.S. holidays ---------------- */
+function fresnoNow(){ const t=OMHolidays.todayIn(CONFIG.tz); return {day:t.dow, mins:t.min, y:t.y, m:t.m, d:t.d}; }
+function isLunch(){
+  const n=fresnoNow(), h=OMHolidays.dayInfo(n.y,n.m,n.d,CONFIG.holidays);
+  if(h && (h.mode==="closed" || h.mode==="hours")) return false;
+  return CONFIG.days.includes(n.day)&&n.mins>=CONFIG.lunchStart&&n.mins<CONFIG.lunchEnd;
 }
-function isLunch(){const n=fresnoNow();return CONFIG.days.includes(n.day)&&n.mins>=CONFIG.lunchStart&&n.mins<CONFIG.lunchEnd}
 function updateStatus(){
-  const n = fresnoNow(), el=$("#status"), tx=$("#statusTxt");
-  const open = CONFIG.days.includes(n.day) && n.mins>=CONFIG.open && n.mins<CONFIG.close;
+  const n=fresnoNow(), el=$("#status"), tx=$("#statusTxt"), R=CONFIG.holidays, hd=OMHolidays.dayInfo(n.y,n.m,n.d,R);
+  let o=CONFIG.open, c=CONFIG.close, cLabel=CONFIG.closeLabel;
+  if(hd && hd.mode==="hours"){ o=OMHolidays.mins(hd.hours.open); c=OMHolidays.mins(hd.hours.close); cLabel=OMHolidays.label(hd.hours.close); }
+  const openToday = !(hd && hd.mode==="closed") && (CONFIG.days.includes(n.day) || !!(hd && hd.mode==="hours"));
+  const open = openToday && n.mins>=o && n.mins<c;
   el.className = "status " + (open?"open":"closed");
-  if(open){ const left=CONFIG.close-n.mins; tx.innerHTML = left<=60 ? `Open · closes in ${left} min` : `Open now <span class="long">· until ${CONFIG.closeLabel}</span>`; }
+  if(open){ const left=c-n.mins; tx.innerHTML = left<=60 ? `Open · closes in ${left} min` : `Open now <span class="long">· until ${cLabel}</span>`; }
   else {
-    let next;
-    if(CONFIG.days.includes(n.day) && n.mins<CONFIG.open) next = CONFIG.openLabel;
-    else { let d=n.day,k=0; do{ d=(d+1)%7; k++; }while(!CONFIG.days.includes(d) && k<8);
-           next = (k===1 ? "tomorrow " : DAYS[d]+" ") + CONFIG.openLabel; }
-    tx.innerHTML = `Closed <span class="long">· opens ${next}</span>`;
+    let next=null;
+    for(let k=0;k<=8 && !next;k++){
+      const t=OMHolidays.addDays(n.y,n.m,n.d,k), w=(n.day+k)%7, di=OMHolidays.dayInfo(t[0],t[1],t[2],R);
+      if(di && di.mode==="closed") continue;
+      let lab, om;
+      if(di && di.mode==="hours"){ lab=OMHolidays.label(di.hours.open); om=OMHolidays.mins(di.hours.open); }
+      else if(CONFIG.days.includes(w)){ lab=CONFIG.openLabel; om=CONFIG.open; }
+      else continue;
+      if(k===0 && n.mins>=om) continue;
+      next=(k===0?"":k===1?"tomorrow ":DAYS[w]+" ")+lab;
+    }
+    tx.innerHTML = `Closed <span class="long">· ${next?"opens "+next:"call for hours"}</span>`;
   }
+  const nt=OMHolidays.note({y:n.y,m:n.m,d:n.d},R,3), hb=$("#holBar");
+  if(nt){ hb.className="holbar "+nt.kind; $("#holTxt").textContent=nt.text; hb.hidden=false; } else { hb.hidden=true; }
   const lp=$("#lunchPill");
   if(isLunch()){lp.className="pill on";lp.textContent="● Lunch special on now";}
   else{lp.className="pill";lp.textContent=CONFIG.lunchLabel;}
   const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  $("#hours").innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===n.day?"today":""}"><td>${names[d]}${d===n.day?" (today)":""}</td><td>${CONFIG.days.includes(d)?CONFIG.hoursRange:"Closed"}</td></tr>`).join("");
+  const cell=d=>{
+    if(d===n.day && hd && hd.mode==="closed") return "Closed · "+hd.entry.name;
+    if(d===n.day && hd && hd.mode==="hours") return OMHolidays.label(hd.hours.open)+" – "+OMHolidays.label(hd.hours.close)+" · holiday hours";
+    return CONFIG.days.includes(d)?CONFIG.hoursRange:"Closed";
+  };
+  $("#hours").innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===n.day?"today":""}"><td>${names[d]}${d===n.day?" (today)":""}</td><td>${cell(d)}</td></tr>`).join("");
 }
 
 /* ---------------- order list ---------------- */
