@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wahs.onlinemenu.win/sitemap.xml
+Sitemap: https://wahs-kitchen.onlinemenu.win/sitemap.xml

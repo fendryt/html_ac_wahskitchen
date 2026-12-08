@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://wahs.onlinemenu.win/</loc>
+    <loc>https://wahs-kitchen.onlinemenu.win/</loc>
     <lastmod>2026-12-07</lastmod>
-    <image:image><image:loc>https://wahs.onlinemenu.win/assets/hero.jpg</image:loc></image:image>
-    <image:image><image:loc>https://wahs.onlinemenu.win/assets/storefront-2025.jpg</image:loc></image:image>
-    <image:image><image:loc>https://wahs.onlinemenu.win/assets/menu-front.jpg</image:loc></image:image>
-    <image:image><image:loc>https://wahs.onlinemenu.win/assets/menu-back.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wahs-kitchen.onlinemenu.win/assets/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wahs-kitchen.onlinemenu.win/assets/storefront-2025.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wahs-kitchen.onlinemenu.win/assets/menu-front.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wahs-kitchen.onlinemenu.win/assets/menu-back.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://wahs.onlinemenu.win/wahs-kitchen-menu-2025.pdf</loc>
+    <loc>https://wahs-kitchen.onlinemenu.win/wahs-kitchen-menu-2025.pdf</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
