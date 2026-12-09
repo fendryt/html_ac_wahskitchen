@@ -1,0 +1,2 @@
+/preview /__preview/ 301
+/preview/* /__preview/:splat 301

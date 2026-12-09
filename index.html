@@ -22,10 +22,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wah's Kitchen: orange chicken over pan-fried noodles">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/oswald-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/public-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero-1440.webp" imagesrcset="assets/hero-480.webp 480w, assets/hero-800.webp 800w, assets/hero-1440.webp 1440w" imagesizes="100vw" fetchpriority="high">
+
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -39,8 +39,8 @@
    "telephone": "+15592246396",
    "image": [
     "https://wahs-kitchen.onlinemenu.win/assets/og-image.jpg",
-    "https://wahs-kitchen.onlinemenu.win/assets/hero.jpg",
-    "https://wahs-kitchen.onlinemenu.win/assets/storefront-2025.jpg"
+    "https://wahs-kitchen.onlinemenu.win/assets/hero-1440.webp",
+    "https://wahs-kitchen.onlinemenu.win/assets/storefront-2025-400.webp"
    ],
    "servesCuisine": [
     "Chinese",
@@ -62,10 +62,6 @@
     "longitude": -119.77301
    },
    "hasMap": "https://www.google.com/maps/search/?api=1&query=Wah%27s%20Kitchen%20777B%20E.%20Barstow%20Ave%20Fresno%20CA",
-   "areaServed": {
-    "@type": "City",
-    "name": "Fresno"
-   },
    "openingHoursSpecification": [
     {
      "@type": "OpeningHoursSpecification",
@@ -81,13 +77,17 @@
      "closes": "21:00"
     }
    ],
-   "sameAs": [
-    "https://wahskitchen.com/"
-   ],
    "menu": "https://wahs-kitchen.onlinemenu.win/#menu",
    "hasMenu": {
     "@id": "https://wahs-kitchen.onlinemenu.win/#menu-data"
-   }
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Fresno"
+   },
+   "sameAs": [
+    "https://wahskitchen.com/"
+   ]
   },
   {
    "@type": "Menu",
@@ -1082,6 +1082,8 @@
 </script>
 
 <style>
+@font-face{font-family:"Oswald";font-style:normal;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/public-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --red:#E5141C; --red-dark:#B80E15; --red-ink:#A50C12;
   --gold:#FFD45E; --gold-soft:#FFF1C2; --cream:#FFFBEF; --paper:#FFFFFF;
@@ -1197,6 +1199,9 @@ section{padding:64px 0}
 .chips button .st{color:var(--red-ink);margin-left:3px}
 .note{font-size:.88rem;color:var(--ink-2)}
 .lunch .note{color:#5a4510}
+/* Lunch Special card. Served now: gold gradient card with a green pill (same as Jade China). Not served: white card with the gold pill and red outline, same as Jade China (chips and prices still work). */
+.lunch.idle{background:#fff}
+.lunch.idle .pill{background:var(--gold);border:2px solid var(--red);padding:4px 9px}
 .family{display:grid;gap:14px}
 .fam{padding:20px 22px;display:grid;gap:10px}
 .fam h3{font-size:1.5rem;text-transform:uppercase;color:var(--red-ink)}
@@ -1281,6 +1286,14 @@ dialog{border:0;padding:0;max-width:min(1200px,96vw);border-radius:14px;backgrou
 dialog::backdrop{background:rgba(0,0,0,.75)}
 dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#111;color:#fff;gap:10px}
 dialog img{max-height:84vh;width:auto;margin:0 auto}
+.lb-stage{position:relative;display:block}
+.lb-stage img{display:block;touch-action:pan-y}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.lb-nav svg{width:26px;height:26px}
+.lb-nav:hover:not(:disabled){background:rgba(0,0,0,.82)}
+.lb-nav:disabled{opacity:.45;cursor:default}
+.lb-nav.prev{left:10px}.lb-nav.next{right:10px}
+@media (max-width:560px){.lb-nav{width:42px;height:42px}.lb-nav.prev{left:6px}.lb-nav.next{right:6px}}
 
 footer{background:var(--ink);color:#EADFC2;padding:40px 0 120px}
 footer a{color:var(--gold)}
@@ -1290,8 +1303,18 @@ footer p{margin:4px 0}
 @media (min-width:900px){footer{padding-bottom:40px}}
 
 /* about + faq */
-.about{padding:40px 0 0}
-.about p{max-width:78ch;margin:12px 0 0;color:var(--ink-2);font-size:1.03rem}
+.about{padding:32px 0 0}
+.about p{max-width:78ch;margin:8px 0 0;color:var(--ink-2);font-size:1rem;line-height:1.5}
+.about-body{position:relative;max-width:78ch;font-size:1rem}
+.about-body.clamped p{max-height:4.5em;overflow:hidden}
+.about-body.clamped::after{content:"";position:absolute;right:0;bottom:0;width:96px;height:1.5em;background:linear-gradient(to right,rgba(255,251,239,0),var(--cream) 62%);pointer-events:none}
+.about-body.clamped .about-more{position:absolute;right:0;bottom:-10px;z-index:1}
+.about-rule{height:2px;margin-top:40px;background:linear-gradient(to right,rgba(255,184,0,0) 0%,rgba(255,184,0,.55) 30%,#FFB800 50%,rgba(255,184,0,.55) 70%,rgba(255,184,0,0) 100%)}
+.about-more{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 0 0 auto;padding:0;background:none;border:0;border-radius:12px;color:#000;cursor:pointer}
+.about-more[hidden]{display:none}
+.about-more svg{display:block;transition:transform .15s}
+.about-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.about-more:hover{background:rgba(0,0,0,.06)}
 .faq .faq-list{max-width:860px}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
 .faq summary{cursor:pointer;font-weight:800;padding:12px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px}
@@ -1301,11 +1324,20 @@ footer p{margin:4px 0}
 .faq details p{margin:0;padding:0 16px 16px;color:var(--ink-2)}
 
 /* order tray */
-.tray-btn{position:fixed;right:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 18px 12px 14px;font-weight:800;box-shadow:var(--shadow);min-height:54px}
+.tray-btn{position:fixed;right:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:10px;background:var(--ink);color:#fff;border:2px solid #FFD45E;border-radius:999px;padding:12px 18px 12px 14px;font-weight:800;box-shadow:var(--shadow);min-height:54px}
 .tray-btn.show{display:inline-flex}
 .tray-btn .ct{background:var(--gold);color:var(--ink);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:.9rem}
 .callbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
 .callbar .btn{flex:1;min-height:50px;padding:10px}
+@media (pointer:coarse){
+  .brand{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px}
+  .add{min-height:44px;min-width:56px}
+  .steps .hl,.visit .hl{display:inline-flex;align-items:center;min-height:44px}
+  .top nav a{display:inline-flex;align-items:center;min-height:44px}
+  .jump a{display:inline-flex;align-items:center;min-height:44px}
+  .plus{position:relative}.plus::after{content:"";position:absolute;inset:-4px}   /* 44px touch area, same look */
+  .chips button,.filters button{min-height:44px}
+}
 @media (min-width:900px){.callbar{display:none}}
 @media (max-width:899px){.tray-btn{bottom:84px}}
 .drawer{position:fixed;inset:0;z-index:80;display:none}
@@ -1358,10 +1390,10 @@ footer p{margin:4px 0}
 
 <!-- HERO -->
 <div class="hero">
-  <img src="assets/hero.jpg" alt="Wah's Kitchen orange chicken over pan-fried noodles" width="1440" height="1069" fetchpriority="high">
+  <img src="assets/hero-1440.webp" srcset="assets/hero-480.webp 480w, assets/hero-800.webp 800w, assets/hero-1440.webp 1440w" sizes="100vw" alt="Wah's Kitchen orange chicken over pan-fried noodles" width="1440" height="1069" fetchpriority="high">
   <div class="hero-in">
     <span class="kicker">Barstow &amp; First · Fresno</span>
-    <h1>Cooked to order. <em>Ready when you are.</em></h1>
+    <h1><span class="sr">Wah's Kitchen: </span>Cooked to order. <em>Ready when you are.</em></h1>
     <p class="lede">Chinese food to go, across from Hoover High. Pick a dish by number, call ahead, and it's hot at the counter when you walk in. There are seats inside if you'd rather eat here.</p>
     <div class="cta">
       <a class="btn btn-red" href="tel:+15592246396">
@@ -1386,14 +1418,18 @@ footer p{margin:4px 0}
 
 <section class="about" id="about"><div class="wrap">
   <h2>About Wah's Kitchen</h2>
-  <p>Wah's Kitchen is a Chinese takeout restaurant at 777B E. Barstow Ave in Fresno, California, across from Hoover High. Everything is cooked to order, from orange chicken, kung pao chicken and chow mein to fried rice and soups. The $10.50 lunch special runs Monday to Saturday, 11 AM to 3 PM, and family dinners start at $13.49 per person. Open Monday to Saturday, 11 AM to 9 PM; closed Sunday. Call (559) 224-6396 to order.</p>
+  <div class="about-body" id="aboutBody">
+    <p class="about-text" id="aboutText">Wah's Kitchen is a Chinese takeout restaurant at 777B E. Barstow Ave in Fresno, California, across from Hoover High. Everything is cooked to order, from orange chicken, kung pao chicken and chow mein to fried rice and soups. The $10.50 lunch special runs Monday to Saturday, 11 AM to 3 PM, and family dinners start at $13.49 per person. Open Monday to Saturday, 11 AM to 9 PM; closed Sunday. Call (559) 224-6396 to order.</p>
+    <button type="button" class="about-more" id="aboutMore" aria-expanded="false" aria-controls="aboutText" aria-label="Show more" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="about-rule" aria-hidden="true"></div>
 </div></section>
 
 <!-- DEALS -->
 <section id="deals"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Best value</span><h2>Lunch special &amp; family dinners</h2></div></div>
   <div class="deals">
-    <article class="card lunch"><div class="card-pad">
+    <article class="card lunch" id="lunchCard"><div class="card-pad">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div><h3 style="font-size:1.8rem;text-transform:uppercase">Lunch Special</h3>
           <div class="note">Half portion · Mon–Sat, 11 AM to 3 PM</div></div>
@@ -1434,167 +1470,167 @@ footer p{margin:4px 0}
   <div class="filters" role="group" aria-label="Filter photo plates" id="filters"><button type="button" data-f="all" aria-pressed="true">All 33</button><button type="button" data-f="chicken" aria-pressed="false">Chicken</button><button type="button" data-f="beef" aria-pressed="false">Beef</button><button type="button" data-f="seafood" aria-pressed="false">Shrimp & fish</button><button type="button" data-f="pork" aria-pressed="false">Pork</button><button type="button" data-f="noodles" aria-pressed="false">Noodles</button><button type="button" data-f="rice" aria-pressed="false">Fried rice</button><button type="button" data-f="mixed" aria-pressed="false">Combination</button><button type="button" data-f="spicy" aria-pressed="false">🌶 Spicy</button></div>
   <div class="plates" id="plates"><article class="plate">
      <span class="num">#1</span>
-     <img src="assets/plates/p01.jpg" alt="Plate 1: Wah's Chow Mein" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p01.webp" alt="Plate 1: Wah's Chow Mein" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Wah's Chow Mein</div><div class="ds">Chicken, beef, pork &amp; shrimp</div>
        <div class="row"><span class="pr">$15.50</span><button class="add" type="button" data-key="plate-1" data-plate="1" aria-label="Add plate 1, Wah's Chow Mein">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#2</span>
-     <img src="assets/plates/p02.jpg" alt="Plate 2: Sole Fish Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p02.webp" alt="Plate 2: Sole Fish Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Sole Fish Plate</div><div class="ds">With pork fried rice &amp; chow yuk</div>
        <div class="row"><span class="pr">$12.95</span><button class="add" type="button" data-key="plate-2" data-plate="2" aria-label="Add plate 2, Sole Fish Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#3</span>
-     <img src="assets/plates/p03.jpg" alt="Plate 3: Broccoli Beef" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p03.webp" alt="Plate 3: Broccoli Beef" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Broccoli Beef</div>
        <div class="row"><span class="pr">$16.49</span><button class="add" type="button" data-key="plate-3" data-plate="3" aria-label="Add plate 3, Broccoli Beef">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#4</span>
-     <img src="assets/plates/p04.jpg" alt="Plate 4: Teriyaki Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p04.webp" alt="Plate 4: Teriyaki Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Teriyaki Chicken</div>
        <div class="row"><span class="pr">$13.75</span><button class="add" type="button" data-key="plate-4" data-plate="4" aria-label="Add plate 4, Teriyaki Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#5</span>
-     <img src="assets/plates/p05.jpg" alt="Plate 5: Sesame Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p05.webp" alt="Plate 5: Sesame Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Sesame Chicken<span class="spicy">🌶 Spicy</span></div><div class="ds">Choose white/fried rice or pan-fried noodles</div>
        <div class="row"><span class="pr">$13.95</span><button class="add" type="button" data-key="plate-5" data-plate="5" aria-label="Add plate 5, Sesame Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#6</span>
-     <img src="assets/plates/p06.jpg" alt="Plate 6: Lemon Chicken Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p06.webp" alt="Plate 6: Lemon Chicken Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Lemon Chicken Plate</div>
        <div class="row"><span class="pr">$14.45</span><button class="add" type="button" data-key="plate-6" data-plate="6" aria-label="Add plate 6, Lemon Chicken Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#7</span>
-     <img src="assets/plates/p07.jpg" alt="Plate 7: Lemon Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p07.webp" alt="Plate 7: Lemon Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Lemon Chicken</div><div class="ds">Choose white/fried rice or pan-fried noodles</div>
        <div class="row"><span class="pr">$14.45</span><button class="add" type="button" data-key="plate-7" data-plate="7" aria-label="Add plate 7, Lemon Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#8</span>
-     <img src="assets/plates/p08.jpg" alt="Plate 8: Orange Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p08.webp" alt="Plate 8: Orange Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Orange Chicken<span class="spicy">🌶 Spicy</span></div><div class="ds">Choose white/fried rice or pan-fried noodles</div>
        <div class="row"><span class="pr">$14.45</span><button class="add" type="button" data-key="plate-8" data-plate="8" aria-label="Add plate 8, Orange Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#9</span>
-     <img src="assets/plates/p09.jpg" alt="Plate 9: Beef Chop Suey" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p09.webp" alt="Plate 9: Beef Chop Suey" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Beef Chop Suey</div>
        <div class="row"><span class="pr">$15.49</span><button class="add" type="button" data-key="plate-9" data-plate="9" aria-label="Add plate 9, Beef Chop Suey">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#10</span>
-     <img src="assets/plates/p10.jpg" alt="Plate 10: Orange Chicken with Fried Rice" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p10.webp" alt="Plate 10: Orange Chicken with Fried Rice" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Orange Chicken with Fried Rice<span class="spicy">🌶 Spicy</span></div>
        <div class="row"><span class="pr">$14.45</span><button class="add" type="button" data-key="plate-10" data-plate="10" aria-label="Add plate 10, Orange Chicken with Fried Rice">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#11</span>
-     <img src="assets/plates/p11.jpg" alt="Plate 11: House Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p11.webp" alt="Plate 11: House Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">House Plate</div><div class="ds">Beef, pork &amp; shrimp</div>
        <div class="row"><span class="pr">$14.95</span><button class="add" type="button" data-key="plate-11" data-plate="11" aria-label="Add plate 11, House Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#12</span>
-     <img src="assets/plates/p12.jpg" alt="Plate 12: Chicken Salad" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p12.webp" alt="Plate 12: Chicken Salad" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Chicken Salad</div>
        <div class="row"><span class="pr">$12.75</span><button class="add" type="button" data-key="plate-12" data-plate="12" aria-label="Add plate 12, Chicken Salad">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#13</span>
-     <img src="assets/plates/p13.jpg" alt="Plate 13: Special Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p13.webp" alt="Plate 13: Special Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Special Chicken</div><div class="ds">With pork fried rice &amp; chow yuk</div>
        <div class="row"><span class="pr">$11.75</span><button class="add" type="button" data-key="plate-13" data-plate="13" aria-label="Add plate 13, Special Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#14</span>
-     <img src="assets/plates/p14.jpg" alt="Plate 14: Egg Roll Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p14.webp" alt="Plate 14: Egg Roll Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Egg Roll Plate</div>
        <div class="row"><span class="pr">$11.24</span><button class="add" type="button" data-key="plate-14" data-plate="14" aria-label="Add plate 14, Egg Roll Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#15</span>
-     <img src="assets/plates/p15.jpg" alt="Plate 15: Shrimp Chop Suey" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p15.webp" alt="Plate 15: Shrimp Chop Suey" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Shrimp Chop Suey</div>
        <div class="row"><span class="pr">$15.49</span><button class="add" type="button" data-key="plate-15" data-plate="15" aria-label="Add plate 15, Shrimp Chop Suey">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#16</span>
-     <img src="assets/plates/p16.jpg" alt="Plate 16: Orange Chicken Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p16.webp" alt="Plate 16: Orange Chicken Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Orange Chicken Plate<span class="spicy">🌶 Spicy</span></div>
        <div class="row"><span class="pr">$14.45</span><button class="add" type="button" data-key="plate-16" data-plate="16" aria-label="Add plate 16, Orange Chicken Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#17</span>
-     <img src="assets/plates/p17.jpg" alt="Plate 17: Ginger Beef" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p17.webp" alt="Plate 17: Ginger Beef" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Ginger Beef<span class="spicy">🌶 Spicy</span></div><div class="ds">Choose white/fried rice or pan-fried noodles</div>
        <div class="row"><span class="pr">$16.49</span><button class="add" type="button" data-key="plate-17" data-plate="17" aria-label="Add plate 17, Ginger Beef">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#18</span>
-     <img src="assets/plates/p18.jpg" alt="Plate 18: Almond Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p18.webp" alt="Plate 18: Almond Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Almond Chicken</div>
        <div class="row"><span class="pr">$12.75</span><button class="add" type="button" data-key="plate-18" data-plate="18" aria-label="Add plate 18, Almond Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#19</span>
-     <img src="assets/plates/p19.jpg" alt="Plate 19: Kung Pao Shrimp Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p19.webp" alt="Plate 19: Kung Pao Shrimp Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Kung Pao Shrimp Plate<span class="spicy">🌶 Spicy</span></div>
        <div class="row"><span class="pr">$16.48</span><button class="add" type="button" data-key="plate-19" data-plate="19" aria-label="Add plate 19, Kung Pao Shrimp Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#20</span>
-     <img src="assets/plates/p20.jpg" alt="Plate 20: Shrimp Chop Suey Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p20.webp" alt="Plate 20: Shrimp Chop Suey Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Shrimp Chop Suey Plate</div>
        <div class="row"><span class="pr">$15.49</span><button class="add" type="button" data-key="plate-20" data-plate="20" aria-label="Add plate 20, Shrimp Chop Suey Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#21</span>
-     <img src="assets/plates/p21.jpg" alt="Plate 21: Kung Pao Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p21.webp" alt="Plate 21: Kung Pao Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Kung Pao Chicken<span class="spicy">🌶 Spicy</span></div>
        <div class="row"><span class="pr">$13.75</span><button class="add" type="button" data-key="plate-21" data-plate="21" aria-label="Add plate 21, Kung Pao Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#22</span>
-     <img src="assets/plates/p22.jpg" alt="Plate 22: Beef Tomato Chow Mein" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p22.webp" alt="Plate 22: Beef Tomato Chow Mein" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Beef Tomato Chow Mein</div>
        <div class="row"><span class="pr">$16.49</span><button class="add" type="button" data-key="plate-22" data-plate="22" aria-label="Add plate 22, Beef Tomato Chow Mein">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#23</span>
-     <img src="assets/plates/p23.jpg" alt="Plate 23: Pork Fried Rice" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p23.webp" alt="Plate 23: Pork Fried Rice" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Pork Fried Rice</div>
        <div class="row"><span class="pr">$10.95</span><button class="add" type="button" data-key="plate-23" data-plate="23" aria-label="Add plate 23, Pork Fried Rice">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#24</span>
-     <img src="assets/plates/p24.jpg" alt="Plate 24: Special Hong Kong Chow Mein" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p24.webp" alt="Plate 24: Special Hong Kong Chow Mein" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Special Hong Kong Chow Mein</div><div class="ds">Chicken, beef, pork &amp; shrimp</div>
        <div class="row"><span class="pr">$16.20</span><button class="add" type="button" data-key="plate-24" data-plate="24" aria-label="Add plate 24, Special Hong Kong Chow Mein">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#25</span>
-     <img src="assets/plates/p25.jpg" alt="Plate 25: Broccoli Beef Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p25.webp" alt="Plate 25: Broccoli Beef Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Broccoli Beef Plate</div>
        <div class="row"><span class="pr">$16.49</span><button class="add" type="button" data-key="plate-25" data-plate="25" aria-label="Add plate 25, Broccoli Beef Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#26</span>
-     <img src="assets/plates/p26.jpg" alt="Plate 26: Green Pepper Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p26.webp" alt="Plate 26: Green Pepper Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Green Pepper Chicken</div>
        <div class="row"><span class="pr">$13.70</span><button class="add" type="button" data-key="plate-26" data-plate="26" aria-label="Add plate 26, Green Pepper Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#27</span>
-     <img src="assets/plates/p27.jpg" alt="Plate 27: Moo Goo Gai Pan" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p27.webp" alt="Plate 27: Moo Goo Gai Pan" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Moo Goo Gai Pan</div><div class="ds">Choose white/fried rice or pan-fried noodles</div>
        <div class="row"><span class="pr">$15.95</span><button class="add" type="button" data-key="plate-27" data-plate="27" aria-label="Add plate 27, Moo Goo Gai Pan">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#28</span>
-     <img src="assets/plates/p28.jpg" alt="Plate 28: Garlic Chicken" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p28.webp" alt="Plate 28: Garlic Chicken" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Garlic Chicken</div><div class="ds">Choose white/fried rice or pan-fried noodles</div>
        <div class="row"><span class="pr">$13.75</span><button class="add" type="button" data-key="plate-28" data-plate="28" aria-label="Add plate 28, Garlic Chicken">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#29</span>
-     <img src="assets/plates/p29.jpg" alt="Plate 29: Chicken Fried Rice" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p29.webp" alt="Plate 29: Chicken Fried Rice" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Chicken Fried Rice</div>
        <div class="row"><span class="pr">$11.95</span><button class="add" type="button" data-key="plate-29" data-plate="29" aria-label="Add plate 29, Chicken Fried Rice">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#30</span>
-     <img src="assets/plates/p30.jpg" alt="Plate 30: Wah's Fried Rice" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p30.webp" alt="Plate 30: Wah's Fried Rice" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Wah's Fried Rice</div><div class="ds">Chicken, beef, pork &amp; shrimp</div>
        <div class="row"><span class="pr">$14.25</span><button class="add" type="button" data-key="plate-30" data-plate="30" aria-label="Add plate 30, Wah's Fried Rice">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#31</span>
-     <img src="assets/plates/p31.jpg" alt="Plate 31: Roast Pork Chow Mein" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p31.webp" alt="Plate 31: Roast Pork Chow Mein" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Roast Pork Chow Mein</div>
        <div class="row"><span class="pr">$12.19</span><button class="add" type="button" data-key="plate-31" data-plate="31" aria-label="Add plate 31, Roast Pork Chow Mein">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#32</span>
-     <img src="assets/plates/p32.jpg" alt="Plate 32: Special Plate" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p32.webp" alt="Plate 32: Special Plate" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Special Plate</div><div class="ds">Pork chow mein, pork fried rice, fried shrimp or sweet &amp; sour pork</div>
        <div class="row"><span class="pr">$12.75</span><button class="add" type="button" data-key="plate-32" data-plate="32" aria-label="Add plate 32, Special Plate">Add</button></div></div>
    </article><article class="plate">
      <span class="num">#33</span>
-     <img src="assets/plates/p33.jpg" alt="Plate 33: Chinese Style Chow Mein" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p33.webp" alt="Plate 33: Chinese Style Chow Mein" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">Chinese Style Chow Mein</div>
        <div class="row"><span class="pr">$12.70</span><button class="add" type="button" data-key="plate-33" data-plate="33" aria-label="Add plate 33, Chinese Style Chow Mein">Add</button></div></div>
    </article></div>
@@ -1639,7 +1675,7 @@ footer p{margin:4px 0}
   <div class="visit-grid">
     <div class="card card-pad">
       <div class="store">
-        <img src="assets/storefront-2025.jpg" alt="Wah's Kitchen storefront with striped awning on Barstow Avenue" width="400" height="272" loading="lazy">
+        <img src="assets/storefront-2025-400.webp" alt="Wah's Kitchen storefront with striped awning on Barstow Avenue" width="400" height="272" loading="lazy">
         <div>
           <h3 style="font-size:1.5rem;text-transform:uppercase">777B E. Barstow Ave</h3>
           <address style="font-style:normal;margin:4px 0">At First Ave · Fresno, CA 93710<br>Across from Hoover High</address>
@@ -1655,7 +1691,7 @@ footer p{margin:4px 0}
     </div>
     <div>
       <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Wah%27s%20Kitchen%20777B%20E.%20Barstow%20Ave%20Fresno%20CA" target="_blank" rel="noopener" aria-label="Open Wah's Kitchen in Google Maps">
-        <img src="assets/map.jpg" alt="Map of the Barstow and First Avenue area in Fresno" width="1600" height="840" loading="lazy">
+        <img src="assets/map-1000.webp" srcset="assets/map-500.webp 500w, assets/map-1000.webp 1000w" sizes="(min-width:900px) 520px, 92vw" alt="Map of the Barstow and First Avenue area in Fresno" width="1000" height="525" loading="lazy">
       </a>
       <p class="attr">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Tap the map to open it in Google Maps.</p>
     </div>
@@ -1664,8 +1700,8 @@ footer p{margin:4px 0}
   <div style="margin-top:40px">
     <h3 style="font-size:1.5rem;text-transform:uppercase;margin-bottom:12px">Printed menu</h3>
     <div class="printed">
-      <figure style="margin:0"><button type="button" data-lb="assets/menu-front.jpg" data-t="Printed menu, front"><img src="assets/menu-front.jpg" alt="Printed menu, front side" width="1200" height="929" loading="lazy"><figcaption><span>Front: full menu</span><span>Tap to enlarge</span></figcaption></button></figure>
-      <figure style="margin:0"><button type="button" data-lb="assets/menu-back.jpg" data-t="Printed menu, back"><img src="assets/menu-back.jpg" alt="Printed menu, back side with 33 photo plates and family dinners" width="1200" height="936" loading="lazy"><figcaption><span>Back: photo plates</span><span>Tap to enlarge</span></figcaption></button></figure>
+      <figure style="margin:0"><button type="button" data-lb="assets/menu-front-1200.webp" data-t="Printed menu, front"><img src="assets/menu-front-800.webp" srcset="assets/menu-front-600.webp 600w, assets/menu-front-800.webp 800w, assets/menu-front-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Printed menu, front side" width="1200" height="929" loading="lazy"><figcaption><span>Front: full menu</span><span>Tap to enlarge</span></figcaption></button></figure>
+      <figure style="margin:0"><button type="button" data-lb="assets/menu-back-1200.webp" data-t="Printed menu, back"><img src="assets/menu-back-800.webp" srcset="assets/menu-back-600.webp 600w, assets/menu-back-800.webp 800w, assets/menu-back-1200.webp 1200w" sizes="(min-width:900px) 560px, 92vw" alt="Printed menu, back side with 33 photo plates and family dinners" width="1200" height="936" loading="lazy"><figcaption><span>Back: photo plates</span><span>Tap to enlarge</span></figcaption></button></figure>
     </div>
   </div>
 </div></section>
@@ -1678,10 +1714,10 @@ footer p{margin:4px 0}
 </div></footer>
 
 <!-- Mobile call bar -->
-<div class="callbar" aria-label="Quick actions">
+<nav class="callbar" aria-label="Quick actions">
   <a class="btn btn-red" href="tel:+15592246396">Call to order</a>
   <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wah%27s%20Kitchen%2C%20777B%20E.%20Barstow%20Ave%2C%20Fresno%2C%20CA%2093710" target="_blank" rel="noopener">Directions</a>
-</div>
+</nav>
 
 <!-- Order list -->
 <button class="tray-btn" id="trayBtn" type="button" aria-controls="drawer"><span class="ct" id="trayCt">0</span><span>My order · <span id="trayTot">$0.00</span></span></button>
@@ -1703,7 +1739,7 @@ footer p{margin:4px 0}
   </div>
 </div>
 
-<dialog id="lb"><div class="bar"><span id="lbT"></span><span><a class="btn btn-gold" style="min-height:38px;padding:6px 12px" href="wahs-kitchen-menu-2025.pdf" download>PDF</a> <button class="btn btn-line" style="min-height:38px;padding:6px 12px" type="button" id="lbX">Close ✕</button></span></div><img id="lbImg" alt=""></dialog>
+<dialog id="lb"><div class="bar"><span id="lbT"></span><span><a class="btn btn-gold" style="min-height:38px;padding:6px 12px" href="wahs-kitchen-menu-2025.pdf" download>PDF</a> <button class="btn btn-line" style="min-height:38px;padding:6px 12px" type="button" id="lbX">Close ✕</button></span></div><div class="lb-stage"><button type="button" class="lb-nav prev" id="lbPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><img id="lbImg" alt=""><button type="button" class="lb-nav next" id="lbNext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1858,7 +1894,7 @@ const chili = '<span class="spicy">🌶 Spicy</span>';
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),1800)}
 
 /* ---------------- Local time, open status and U.S. holidays ---------------- */
-function fresnoNow(){ const t=OMHolidays.todayIn(CONFIG.tz); return {day:t.dow, mins:t.min, y:t.y, m:t.m, d:t.d}; }
+function fresnoNow(){ if(window.OM_PREVIEW) return window.OM_PREVIEW; /* management preview pages fix the clock */ const t=OMHolidays.todayIn(CONFIG.tz); return {day:t.dow, mins:t.min, y:t.y, m:t.m, d:t.d}; }
 function isLunch(){
   const n=fresnoNow(), h=OMHolidays.dayInfo(n.y,n.m,n.d,CONFIG.holidays);
   if(h && (h.mode==="closed" || h.mode==="hours")) return false;
@@ -1891,6 +1927,7 @@ function updateStatus(){
   const lp=$("#lunchPill");
   if(isLunch()){lp.className="pill on";lp.textContent="● Lunch special on now";}
   else{lp.className="pill";lp.textContent=CONFIG.lunchLabel;}
+  const lcard=$("#lunchCard"); if(lcard){ lcard.classList.toggle("live",isLunch()); lcard.classList.toggle("idle",!isLunch()); }
   const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const cell=d=>{
     if(d===n.day && hd && hd.mode==="closed") return "Closed · "+hd.entry.name;
@@ -1973,7 +2010,7 @@ function renderPlates(f="all"){
   $("#plates").innerHTML = list.map(([n,name,price,tags,note,sp])=>`
    <article class="plate">
      <span class="num">#${n}</span>
-     <img src="assets/plates/p${String(n).padStart(2,"0")}.jpg" alt="Plate ${n}: ${esc(name)}" width="189" height="131" loading="lazy">
+     <img src="assets/plates/p${String(n).padStart(2,"0")}.webp" alt="Plate ${n}: ${esc(name)}" width="189" height="131" loading="lazy">
      <div class="pb"><div class="nm">${esc(name)}${sp?chili:""}</div>${note?`<div class="ds">${esc(note)}</div>`:""}
        <div class="row"><span class="pr">${money(price)}</span><button class="add" type="button" data-key="plate-${n}" data-plate="${n}" aria-label="Add plate ${n}, ${esc(name)}">Add</button></div></div>
    </article>`).join("");
@@ -2005,9 +2042,23 @@ document.addEventListener("click",e=>{
   const q=t.closest("[data-q]"); if(q){ setQty(q.dataset.q,parseInt(q.dataset.d,10)); return; }
   if(t.closest("#trayBtn")){ openDrawer(); return; }
   if(t.closest("[data-close]")){ closeDrawer(); return; }
-  const lb=t.closest("[data-lb]"); if(lb){ $("#lbImg").src=lb.dataset.lb; $("#lbImg").alt=lb.dataset.t; $("#lbT").textContent=lb.dataset.t; $("#lb").showModal(); return; }
+  const lb=t.closest("[data-lb]"); if(lb){ lbShow(LB_PAGES.indexOf(lb)); $("#lb").showModal(); return; }
 });
 $("#lbX").addEventListener("click",()=>$("#lb").close());
+/* printed menu viewer: arrows, keyboard and swipe move between the pages */
+const LB_PAGES=[...document.querySelectorAll(".printed [data-lb]")]; let LB_I=0;
+function lbShow(i){
+  if(i<0||i>=LB_PAGES.length) return; LB_I=i; const p=LB_PAGES[i];
+  $("#lbImg").src=p.dataset.lb; $("#lbImg").alt=p.dataset.t;
+  $("#lbT").textContent=p.dataset.t+" · "+(i+1)+"/"+LB_PAGES.length;
+  $("#lbPrev").disabled=i===0; $("#lbNext").disabled=i===LB_PAGES.length-1;
+}
+$("#lbPrev").addEventListener("click",()=>lbShow(LB_I-1));
+$("#lbNext").addEventListener("click",()=>lbShow(LB_I+1));
+document.addEventListener("keydown",e=>{ if(!$("#lb").open) return; if(e.key==="ArrowLeft"){ e.preventDefault(); lbShow(LB_I-1); } else if(e.key==="ArrowRight"){ e.preventDefault(); lbShow(LB_I+1); } });
+(()=>{ let x0=null; const im=$("#lbImg");
+  im.addEventListener("touchstart",e=>{ x0=e.changedTouches[0].clientX; },{passive:true});
+  im.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) lbShow(LB_I+(dx<0?1:-1)); },{passive:true}); })();
 $("#lb").addEventListener("click",e=>{ if(e.target.id==="lb") $("#lb").close(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("#drawer").classList.contains("open")) closeDrawer(); });
 $("#q").addEventListener("input",e=>renderMenu(e.target.value));
@@ -2021,6 +2072,9 @@ $("#copyBtn").addEventListener("click",async()=>{
 renderDeals(); renderPlates(); renderMenu(); updateStatus(); setInterval(updateStatus,60000);
 
 /* ---------------- share link (phone: share sheet; computer: copy the link) ---------------- */
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="maps."],a[href*="google.com/maps"],.add'); if(!t) return;
+  const n=t.matches(".add")?"Add to list":t.matches('a[href^="tel:"]')?"Call":"Directions"; try{ if(window.plausible) window.plausible(n); }catch(_){}
+});
 $("#shareBtn").addEventListener("click",async()=>{
   const c=document.querySelector('link[rel="canonical"]'), url=c?c.href:location.href.split("#")[0];
   if(navigator.share && matchMedia("(pointer:coarse)").matches){
@@ -2034,6 +2088,21 @@ $("#shareBtn").addEventListener("click",async()=>{
     toast(ok ? "Link copied" : url);
   }
 });
+</script>
+<script>
+(function(){
+  var p=document.getElementById("aboutText"), b=document.getElementById("aboutMore"), w=document.getElementById("aboutBody"); if(!p||!b||!w) return;
+  function set(open){ w.classList.toggle("clamped",!open); b.setAttribute("aria-expanded",open?"true":"false"); b.setAttribute("aria-label",open?"Show less":"Show more"); }
+  function init(){
+    w.classList.remove("clamped");
+    var lh=parseFloat(getComputedStyle(p).lineHeight)||24;
+    if(p.scrollHeight<=lh*3+2){ b.hidden=true; return; }
+    b.hidden=false; set(false);
+  }
+  b.addEventListener("click",function(){ set(w.classList.contains("clamped")); });
+  init();
+  var t; window.addEventListener("resize",function(){ clearTimeout(t); t=setTimeout(function(){ if(w.classList.contains("clamped")||b.hidden) init(); },150); });
+})();
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 # Wah's Kitchen: all search engines and AI crawlers are welcome.
-# Everything else is crawlable too; there is nothing private on this site.
+# The management preview pages under /__preview/ are marked noindex by a response header (see _headers).
 User-agent: *
 Allow: /
 
